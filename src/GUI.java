@@ -3,7 +3,7 @@ import java.awt.*;
 import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
 
-class GameArea extends JPanel implements Runnable, KeyListener {
+class GameArea extends JPanel implements Runnable {
     final int actualSize = 16; // actual resolution of the sprites
     final int scale = 4; // scale them in order to make them actually visible
 
@@ -18,6 +18,9 @@ class GameArea extends JPanel implements Runnable, KeyListener {
     int playerx = 100, playery = 100;
     int playerSpeed = 3;
 
+    KeyHandler keyHandler;
+    Player player;
+
     int FPS = 60;
 
     GameArea() {
@@ -25,9 +28,11 @@ class GameArea extends JPanel implements Runnable, KeyListener {
         setDoubleBuffered(true);
         setBackground(Color.black);
 
-        addKeyListener(this);
+        keyHandler = new KeyHandler();
+        addKeyListener(keyHandler);
         setFocusable(true);
-        requestFocusInWindow();
+
+        player = new Player(100, 100, 4, this, keyHandler);
 
     }
 
@@ -59,40 +64,16 @@ class GameArea extends JPanel implements Runnable, KeyListener {
     }
 
     public void update(){
-        if (up)    playery -= playerSpeed;
-        if (down)  playery += playerSpeed;
-
-        if (left)  playerx -= playerSpeed;
-        if (right) playerx += playerSpeed;
+        player.update();
     }
+
+    @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
         Graphics2D g2 =  (Graphics2D) g;
 
-        g2.setColor(Color.white);
-        g2.fillRect(playerx, playery, finalSize, finalSize);
+        player.draw(g2);
     }
-
-    @Override
-    public void keyPressed(KeyEvent e) {
-        int code = e.getKeyCode();
-        if (code == KeyEvent.VK_W) up = true;
-        if (code == KeyEvent.VK_S) down = true;
-        if (code == KeyEvent.VK_A) left = true;
-        if (code == KeyEvent.VK_D) right = true;
-    }
-
-    @Override
-    public void keyReleased(KeyEvent e) {
-        int code = e.getKeyCode();
-        if (code == KeyEvent.VK_W) up = false;
-        if (code == KeyEvent.VK_S) down = false;
-        if (code == KeyEvent.VK_A) left = false;
-        if (code == KeyEvent.VK_D) right = false;
-    }
-
-    @Override
-    public void keyTyped(KeyEvent e) {}
 }
 
 public class GUI {
