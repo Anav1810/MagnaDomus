@@ -1,11 +1,10 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.KeyListener;
-import java.awt.event.KeyEvent;
+
 
 class GameArea extends JPanel implements Runnable {
-    final int actualSize = 16; // actual resolution of the sprites
-    final int scale = 4; // scale them in order to make them actually visible
+    final int actualSize = 64; // actual resolution of the sprites
+    final int scale = 2; // scale them in order to make them actually visible
 
     final int finalSize = actualSize * scale;
     final int height = 1080;
@@ -26,13 +25,13 @@ class GameArea extends JPanel implements Runnable {
     GameArea() {
         setPreferredSize(new Dimension(width, height));
         setDoubleBuffered(true);
-        setBackground(Color.black);
+        setBackground(Color.white);
 
         keyHandler = new KeyHandler();
         addKeyListener(keyHandler);
         setFocusable(true);
 
-        player = new Player(100, 100, 4, this, keyHandler);
+        player = new Player(100, 100, 3, this, keyHandler);
 
     }
 
