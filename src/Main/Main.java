@@ -1,5 +1,4 @@
-import java.util.*;
-import javax.swing.JFrame;
+package Main;
 
 public class Main {
     public static void main(String[] args) {

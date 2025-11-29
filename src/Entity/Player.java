@@ -1,23 +1,31 @@
+package Entity;
+
 import javax.imageio.ImageIO;
-import javax.swing.ImageIcon;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-public class Player extends Character{
+import Items.Inventory;
+import Main.KeyHandler;
+import Main.GameArea;
+
+public class Player extends Character {
     GameArea gameArea;
     KeyHandler keyHandler;
+    Inventory inventory;
 
-    BufferedImage[][] sprites = new BufferedImage[8][6];
     int direction = 4; // 0 - north, 1 - north-east, 2 - east, 3 - south-east, 4 - south, 5 - south-west, 6 - west, 7 - north-west
     int framesPerFolder = 6;
     int frame = 0;
     int frame_delay = 4;
 
-    Player(int x, int y, int speed, GameArea gameArea, KeyHandler keyHandler) {
+    public Player(int x, int y, int speed, GameArea gameArea, KeyHandler keyHandler) {
         super(x, y, speed);
         this.gameArea = gameArea;
         this.keyHandler = keyHandler;
 
+        inventory = new Inventory(3);
+
+        sprites = new BufferedImage[8][6];
         String[] directions = {"north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"};
 
         for(int i = 0; i < directions.length; i++){
@@ -46,7 +54,7 @@ public class Player extends Character{
                 frame_delay = 8;
             } else {
                 if (frame_delay == 0) {
-                    if (frame == 5)
+                    if (frame == framesPerFolder-1)
                         frame = -1;
                     frame++;
                     frame_delay = 8;
@@ -64,7 +72,7 @@ public class Player extends Character{
                 frame_delay = 8;
             } else {
                 if (frame_delay == 0) {
-                    if (frame == 5)
+                    if (frame == framesPerFolder-1)
                         frame = -1;
                     frame++;
                     frame_delay = 8;
@@ -77,12 +85,12 @@ public class Player extends Character{
         } else if (keyHandler.down && keyHandler.left) {
             y += speed;
             x -= speed;
-            if (direction != 5) {
+            if (direction != framesPerFolder-1) {
                 frame = 0;
                 frame_delay = 8;
             } else {
                 if (frame_delay == 0) {
-                    if (frame == 5)
+                    if (frame == framesPerFolder-1)
                         frame = -1;
                     frame++;
                     frame_delay = 8;
@@ -100,7 +108,7 @@ public class Player extends Character{
                 frame_delay = 8;
             } else {
                 if (frame_delay == 0) {
-                    if (frame == 5)
+                    if (frame == framesPerFolder-1)
                         frame = -1;
                     frame++;
                     frame_delay = 8;
@@ -117,7 +125,7 @@ public class Player extends Character{
                 frame_delay = 8;
             } else {
                 if (frame_delay == 0) {
-                    if (frame == 5)
+                    if (frame == framesPerFolder-1)
                         frame = -1;
                     frame++;
                     frame_delay = 8;
@@ -134,7 +142,7 @@ public class Player extends Character{
                 frame_delay = 8;
             } else {
                 if (frame_delay == 0) {
-                    if (frame == 5)
+                    if (frame == framesPerFolder-1)
                         frame = -1;
                     frame++;
                     frame_delay = 8;
@@ -151,7 +159,7 @@ public class Player extends Character{
                 frame_delay = 8;
             } else {
                 if (frame_delay == 0) {
-                    if (frame == 5)
+                    if (frame == framesPerFolder-1)
                         frame = -1;
                     frame++;
                     frame_delay = 8;
@@ -168,7 +176,7 @@ public class Player extends Character{
                 frame_delay = 8;
             } else {
                 if (frame_delay == 0) {
-                    if (frame == 5)
+                    if (frame == framesPerFolder-1)
                         frame = -1;
                     frame++;
                     frame_delay = 8;
@@ -183,5 +191,7 @@ public class Player extends Character{
 
     public void draw(Graphics2D g2){
         g2.drawImage(sprites[direction][frame], x, y, gameArea.finalSize, gameArea.finalSize, null);
+        g2.setColor(Color.white);
+        g2.drawRect(600, 650, 50, 50);
     }
 }
