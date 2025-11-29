@@ -42,6 +42,7 @@ public class GameArea extends JPanel implements Runnable {
         gamethread = new Thread(this);
         gamethread.start();
     }
+
     @Override
     public void run() {
         double timeperframe = 1000.0/FPS;

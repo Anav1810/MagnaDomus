@@ -10,12 +10,12 @@ public class Key extends Item {
     int frameDelay = 10;
     int delayCounter = 0;
 
-    public Key(String name, int id, int x, int y, String colour) {
+    public Key(String name, int id, int x, int y, String color) {
         super(name, id, x, y);
 
         image = new BufferedImage[frameCount];
         for (int i = 0; i < frameCount; i++) {
-            String path = "/Res/key-white/key_" + (i+1) + ".png";
+            String path = "/Res/key-"+ color +"/key_" + (i+1) + ".png";
             try {
                 image[i] = ImageIO.read(getClass().getResource(path));
             } catch (Exception e) {
@@ -25,6 +25,7 @@ public class Key extends Item {
         }
     }
 
+    //AI GENERATE FUNCTION
     public void update() {
         delayCounter++;
 
@@ -35,6 +36,12 @@ public class Key extends Item {
     }
 
     public void draw(Graphics2D g2) {
-        g2.drawImage(image[frame], x, y, 128, 128, null);
+        if(isVisible){
+            g2.drawImage(image[frame], x, y, 128, 128, null);
+        }
+    }
+
+    public BufferedImage getPNG() {
+        return image[0];
     }
 }

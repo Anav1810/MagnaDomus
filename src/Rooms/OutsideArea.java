@@ -8,13 +8,18 @@ import javax.imageio.ImageIO;
 import java.awt.*;
 
 public class OutsideArea extends Room {
+    Boolean has_let_go = true;
+    Key white_key;
 
     public OutsideArea() {
         id = "OutsideArea";
 
+        white_key = new Key("Outside_key", 123, 100, 100, "white");
+        white_key.isVisible = true;
+
         // adding items
         items = new Inventory();
-        items.addItem(new Key("Outside_key", 123, 100, 100, "white"));
+        items.addItem(white_key);
 
         try {
             image = ImageIO.read(getClass().getResource("/Res/rooms/test.png"));
@@ -22,6 +27,13 @@ public class OutsideArea extends Room {
             System.out.println("Room image not found");
             e.printStackTrace();
         }
+    }
+    public void removeItem(Item item){
+        items.removeItem(item);
+    }
+
+    public void addItem(Item item){
+        items.addItem(item);
     }
 
     @Override

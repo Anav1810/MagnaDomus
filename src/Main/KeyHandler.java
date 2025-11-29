@@ -5,7 +5,7 @@ import java.awt.event.KeyListener;
 
 public class KeyHandler implements KeyListener {
 
-    public boolean up, down, left, right;
+    public boolean up, down, left, right, space;
 
     @Override
     public void keyPressed(KeyEvent e) {
@@ -15,6 +15,7 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_S) down = true;
         if (code == KeyEvent.VK_A) left = true;
         if (code == KeyEvent.VK_D) right = true;
+        if (code == KeyEvent.VK_SPACE) space = true;
     }
 
     @Override
@@ -25,6 +26,7 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_S) down = false;
         if (code == KeyEvent.VK_A) left = false;
         if (code == KeyEvent.VK_D) right = false;
+        if (code == KeyEvent.VK_SPACE) space = false;
     }
 
     @Override

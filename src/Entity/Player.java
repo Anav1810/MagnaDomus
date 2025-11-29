@@ -4,26 +4,26 @@ import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-import Items.Inventory;
+import Items.ToolBar;
 import Main.KeyHandler;
 import Main.GameArea;
 
 public class Player extends Character {
     GameArea gameArea;
     KeyHandler keyHandler;
-    Inventory inventory;
+    ToolBar toolBar;
 
     int direction = 4; // 0 - north, 1 - north-east, 2 - east, 3 - south-east, 4 - south, 5 - south-west, 6 - west, 7 - north-west
     int framesPerFolder = 6;
     int frame = 0;
     int frame_delay = 4;
+    int barSize = 3;
 
     public Player(int x, int y, int speed, GameArea gameArea, KeyHandler keyHandler) {
         super(x, y, speed);
         this.gameArea = gameArea;
         this.keyHandler = keyHandler;
-
-        inventory = new Inventory(3);
+        toolBar = ToolBar.getInstance(barSize, Color.white);
 
         sprites = new BufferedImage[8][6];
         String[] directions = {"north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"};
@@ -40,7 +40,6 @@ public class Player extends Character {
                 }
             }
         }
-
 
     }
 
@@ -191,7 +190,6 @@ public class Player extends Character {
 
     public void draw(Graphics2D g2){
         g2.drawImage(sprites[direction][frame], x, y, gameArea.finalSize, gameArea.finalSize, null);
-        g2.setColor(Color.white);
-        g2.drawRect(600, 650, 50, 50);
+        toolBar.draw(g2);
     }
 }

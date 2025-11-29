@@ -8,7 +8,8 @@ public abstract class Item {
     String name;
     int id;
     BufferedImage[] image;
-    boolean isVisible = false;
+    public boolean isVisible = false;
+
     Item(String name, int id, int x, int y) {
         this.x = x;
         this.y = y;
@@ -18,5 +19,5 @@ public abstract class Item {
 
     public abstract void update();
     public abstract void draw(Graphics2D g2);
-
+    public abstract BufferedImage getPNG();
 }

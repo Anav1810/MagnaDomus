@@ -5,8 +5,8 @@ import java.awt.*;
 
 
 public class GUI {
-    int height;
-    int width;
+    public int height;
+    public int width;
     JFrame frame;
 
     GUI(int height, int width) {

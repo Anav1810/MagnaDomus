@@ -1,9 +1,9 @@
 package Rooms;
 
 import java.awt.*;
+import Main.KeyHandler;
 
 public class RoomManager {
-
     private Room currentRoom;
 
     public RoomManager() {
