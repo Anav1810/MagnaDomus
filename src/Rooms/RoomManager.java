@@ -14,6 +14,10 @@ public class RoomManager {
         currentRoom = newRoom;
     }
 
+    public Room getRoom() {
+        return currentRoom;
+    }
+
     public void update() {
         currentRoom.update();
     }

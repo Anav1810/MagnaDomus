@@ -1,8 +1,12 @@
 package Items;
 
 import Main.Main;
+import Main.KeyHandler;
 
+import javax.imageio.ImageIO;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
 
 public class ToolBar {
     static int size = 3;
@@ -11,17 +15,34 @@ public class ToolBar {
     static Color color;
     static int x;
     static int y = 650;
+    static int selected = 0;
+
+    BufferedImage Selected;
+    BufferedImage Non_Selected;
 
     private static ToolBar toolBar;
+    static KeyHandler keyHandler;
 
     private ToolBar() {
+        try {
+            Selected = ImageIO.read(getClass().getResource("/Res/Hotbar/Selected.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
+        try {
+            Non_Selected = ImageIO.read(getClass().getResource("/Res/Hotbar/Non_Selected.png"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
-    public static ToolBar getInstance(int new_size, Color new_color){
+    public static ToolBar getInstance(int new_size, Color new_color, KeyHandler keyHandler) {
         size = new_size;
         color = new_color;
         calculate_x();
+
+        ToolBar.keyHandler = keyHandler;
 
         if(toolBar == null){
             toolBar = new ToolBar();
@@ -33,7 +54,7 @@ public class ToolBar {
         return toolBar;
     }
 
-    static int add(Item item){
+    public static int add(Item item){
         if(items == size){
             return -1;
         }
@@ -49,19 +70,41 @@ public class ToolBar {
         x = (windowWidth - totalWidth) / 2;
     }
 
-    static public void changeSize(int new_size) {
+    public void changeSize(int new_size) {
         size = new_size;
         calculate_x();
     }
 
-    static public void changeColor(Color new_color) {
+    public void changeColor(Color new_color) {
         color = new_color;
     }
 
-    static public void draw(Graphics2D g2){
+    public Item getSelectedItem(){
+        return inventory.getItems().get(selected);
+    }
+
+    public void update(){
+        if(keyHandler.one && size>0){
+            selected = 0;
+        }
+        else if (keyHandler.two  && size>1) {
+            selected = 1;
+        }
+        else if (keyHandler.three  && size>2) {
+            selected = 2;
+        }
+        else if (keyHandler.four && size>3) {
+            selected = 3;
+        }
+    }
+
+     public void draw(Graphics2D g2){
         g2.setColor(color);
         for(int i = 0; i < size; i++){
-            g2.drawRect(x + (i*50), y, 50, 50);
+            g2.drawImage(Non_Selected,x + (i*50), y, 50, 50, null);
+            if(i==selected){
+                g2.drawImage(Selected,x + (i*50), y, 50, 50, null);
+            }
         }
         for(int j = 0; j<inventory.getItems().size(); j++){
             g2.drawImage(inventory.getItems().get(j).getPNG(), x + (j*50), y, 50, 50, null);

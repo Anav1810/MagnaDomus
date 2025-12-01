@@ -1,7 +1,7 @@
 package Main;
 
+import Collision.CollisionManager;
 import Entity.Player;
-import Rooms.Room;
 import Rooms.RoomManager;
 
 import javax.swing.*;
@@ -33,8 +33,10 @@ public class GameArea extends JPanel implements Runnable {
         addKeyListener(keyHandler);
         setFocusable(true);
 
-        player = new Player(100, 100, 3, this, keyHandler);
+        CollisionManager collisionManager = new CollisionManager();
+
         room = new RoomManager();
+        player = new Player(100, 100, new Rectangle(155, 150, 15, 40), 3, this, keyHandler, collisionManager, room);
 
     }
 

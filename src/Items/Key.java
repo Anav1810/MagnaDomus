@@ -3,12 +3,15 @@ package Items;
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 public class Key extends Item {
     int frameCount = 12;
     int frame = 0;
     int frameDelay = 10;
     int delayCounter = 0;
+
+    ArrayList<Rectangle> collisionRectangles = new ArrayList<>();
 
     public Key(String name, int id, int x, int y, String color) {
         super(name, id, x, y);
@@ -23,6 +26,8 @@ public class Key extends Item {
                 e.printStackTrace();
             }
         }
+        collisionRectangle = new Rectangle(x+50, y+40, 30, 55);
+        collisionRectangles.add(collisionRectangle);
     }
 
     //AI GENERATE FUNCTION
@@ -43,5 +48,10 @@ public class Key extends Item {
 
     public BufferedImage getPNG() {
         return image[0];
+    }
+
+    @Override
+    public ArrayList<Rectangle> GetCollisionRectangle() {
+        return collisionRectangles;
     }
 }

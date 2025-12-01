@@ -2,6 +2,7 @@ package Items;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 public abstract class Item {
     int x, y;
@@ -9,6 +10,7 @@ public abstract class Item {
     int id;
     BufferedImage[] image;
     public boolean isVisible = false;
+    Rectangle collisionRectangle;
 
     Item(String name, int id, int x, int y) {
         this.x = x;
@@ -20,4 +22,5 @@ public abstract class Item {
     public abstract void update();
     public abstract void draw(Graphics2D g2);
     public abstract BufferedImage getPNG();
+    public abstract ArrayList<Rectangle> GetCollisionRectangle();
 }

@@ -3,16 +3,20 @@ package Rooms;
 import Items.Inventory;
 import Items.Key;
 import Items.Item;
+import Main.Main;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class OutsideArea extends Room {
-    Boolean has_let_go = true;
     Key white_key;
 
     public OutsideArea() {
         id = "OutsideArea";
+
+        collisionRectangles = new ArrayList<>();
+        collisionRectangles.add(new Rectangle(500,500,150, 160));
 
         white_key = new Key("Outside_key", 123, 100, 100, "white");
         white_key.isVisible = true;
@@ -46,8 +50,16 @@ public class OutsideArea extends Room {
     @Override
     public void draw(Graphics2D g2) {
         g2.drawImage(image, 0, 0, 700, 400, null);
+
+        Hitbox(g2);
+
         for(Item item : items.getItems()){
             item.draw(g2);
         }
+    }
+
+    @Override
+    public ArrayList<Rectangle> getCollisionRectangles() {
+        return collisionRectangles;
     }
 }

@@ -5,7 +5,7 @@ import java.awt.event.KeyListener;
 
 public class KeyHandler implements KeyListener {
 
-    public boolean up, down, left, right, space;
+    public boolean up, down, left, right, interact, pick_up, escape, one, two, three, four;
 
     @Override
     public void keyPressed(KeyEvent e) {
@@ -15,7 +15,13 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_S) down = true;
         if (code == KeyEvent.VK_A) left = true;
         if (code == KeyEvent.VK_D) right = true;
-        if (code == KeyEvent.VK_SPACE) space = true;
+        if (code == KeyEvent.VK_SPACE) interact = true;
+        if (code == KeyEvent.VK_E) pick_up = true;
+        if (code == KeyEvent.VK_ESCAPE) escape = true;
+        if (code == KeyEvent.VK_1) one = true;
+        if (code == KeyEvent.VK_2) two = true;
+        if (code == KeyEvent.VK_3) three = true;
+        if (code == KeyEvent.VK_4) four = true;
     }
 
     @Override
@@ -26,7 +32,13 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_S) down = false;
         if (code == KeyEvent.VK_A) left = false;
         if (code == KeyEvent.VK_D) right = false;
-        if (code == KeyEvent.VK_SPACE) space = false;
+        if (code == KeyEvent.VK_SPACE) interact = false;
+        if (code == KeyEvent.VK_E) pick_up = false;
+        if (code == KeyEvent.VK_ESCAPE) escape = false;
+        if (code == KeyEvent.VK_1) one = false;
+        if (code == KeyEvent.VK_2) two = false;
+        if (code == KeyEvent.VK_3) three = false;
+        if (code == KeyEvent.VK_4) four = false;
     }
 
     @Override
