@@ -6,7 +6,6 @@ import Main.KeyHandler;
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
 
 public class ToolBar {
     static int size = 3;

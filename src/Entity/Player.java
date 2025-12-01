@@ -69,8 +69,9 @@ public class Player extends Character implements Collidable {
         if(keyHandler.pick_up && has_let_E_go){
             if(!collisionManager.checkPlayerCollisionWithItems(this, roomManager.getRoom()).isEmpty()) {
                 Item item = collisionManager.checkPlayerCollisionWithItems(this, roomManager.getRoom()).getFirst();
-                item.isVisible = false;
-                toolBar.add(item);
+                if(toolBar.add(item) != -1){
+                    item.isVisible = false;
+                }
             }
             has_let_E_go = false;
         }
