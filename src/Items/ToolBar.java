@@ -37,9 +37,8 @@ public class ToolBar {
         }
     }
 
-    public static ToolBar getInstance(int new_size, Color new_color, KeyHandler keyHandler) {
-        size = new_size;
-        color = new_color;
+    public static ToolBar getInstance(int size, KeyHandler keyHandler) {
+        ToolBar.size = size;
         calculate_x();
 
         ToolBar.keyHandler = keyHandler;
@@ -70,17 +69,23 @@ public class ToolBar {
         x = (windowWidth - totalWidth) / 2;
     }
 
-    public void changeSize(int new_size) {
-        size = new_size;
+    public void changeSize(int size) {
+        ToolBar.size = size;
         calculate_x();
     }
 
-    public void changeColor(Color new_color) {
-        color = new_color;
+    public Item getSelectedItem(){
+        try {
+            return inventory.getItems().get(selected);
+        }
+        catch (IndexOutOfBoundsException e){
+            return null;
+        }
     }
 
-    public Item getSelectedItem(){
-        return inventory.getItems().get(selected);
+    public void removeItem(Item item){
+        inventory.removeItem(item);
+        items--;
     }
 
     public void update(){

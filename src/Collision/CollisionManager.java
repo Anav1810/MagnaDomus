@@ -6,6 +6,7 @@ import Rooms.Room;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 
+// AI GENERATED class with a lot of changes
 public class CollisionManager {
     public boolean checkPlayerCollisionWithRoom(Collidable player, Room room) {
 

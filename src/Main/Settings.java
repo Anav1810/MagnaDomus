@@ -1,5 +1,5 @@
 package Main;
 
 public class Settings {
-    public static boolean showHitBoxes = false;
+    public static boolean showHitBoxes = true;
 }

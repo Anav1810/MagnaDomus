@@ -39,7 +39,7 @@ public class Player extends Character implements Collidable {
         collisionRectangles = new ArrayList<>();
         collisionRectangles.add(rect);
 
-        toolBar = ToolBar.getInstance(barSize, Color.white, keyHandler);
+        toolBar = ToolBar.getInstance(barSize, keyHandler);
 
         sprites = new BufferedImage[8][6];
         String[] directions = {"north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"};
@@ -77,6 +77,13 @@ public class Player extends Character implements Collidable {
 
         if(!keyHandler.pick_up) {
             has_let_E_go = true;
+        }
+
+        if(keyHandler.drop && toolBar.getSelectedItem()!=null){
+            Item item = toolBar.getSelectedItem();
+            item.changePosition(x, y);
+            item.isVisible = true;
+            toolBar.removeItem(item);
         }
 
 

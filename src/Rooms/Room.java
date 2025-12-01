@@ -30,9 +30,11 @@ public abstract class Room implements Collidable {
             }
 
             g2.setColor(Color.BLUE);
-            for(Item item : items.getItems()){
-                for(Rectangle rectangle : item.GetCollisionRectangle()){
-                    g2.draw(rectangle);
+            for (Item item : items.getItems()) {
+                if (item.isVisible) {
+                    for (Rectangle rectangle : item.GetCollisionRectangle()) {
+                        g2.draw(rectangle);
+                    }
                 }
             }
         }

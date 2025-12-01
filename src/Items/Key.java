@@ -46,6 +46,17 @@ public class Key extends Item {
         }
     }
 
+    @Override
+    public void changePosition(int x, int y) {
+        for(Rectangle rect  : collisionRectangles){
+            rect.x = rect.x + (x-this.x);
+            rect.y = rect.y + (y-this.y);
+        }
+        this.x = x;
+        this.y = y;
+
+    }
+
     public BufferedImage getPNG() {
         return image[0];
     }
