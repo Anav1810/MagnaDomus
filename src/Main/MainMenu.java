@@ -1,0 +1,70 @@
+package Main;
+
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+
+public class MainMenu extends JFrame {
+    BufferedImage background;
+    GameArea gameArea;
+
+    public MainMenu(GameArea gameArea) {
+        this.gameArea = gameArea;
+        try {
+            background = ImageIO.read(getClass().getResource("/Res/Main_Menu/Main Menu.jpg"));
+        }
+        catch (Exception e){
+            e.printStackTrace();
+        }
+
+        JButton playButton = new JButton("");
+        JButton exitButton = new JButton("");
+        JButton settingsButton = new JButton("");
+        JButton saves = new JButton("");
+
+        playButton.setOpaque(false);
+        exitButton.setOpaque(false);
+        settingsButton.setOpaque(false);
+        saves.setOpaque(false);
+
+        playButton.setContentAreaFilled(false);
+        exitButton.setContentAreaFilled(false);
+        settingsButton.setContentAreaFilled(false);
+        saves.setContentAreaFilled(false);
+
+        playButton.setBorderPainted(false);
+        exitButton.setBorderPainted(false);
+        settingsButton.setBorderPainted(false);
+        saves.setBorderPainted(false);
+
+        playButton.setBounds(125, 140, 335, 80);
+        saves.setBounds(125, 265, 335, 80);
+        settingsButton.setBounds(125, 390, 335, 80);
+        exitButton.setBounds(125, 515, 335, 80);
+
+        playButton.addActionListener(e -> {
+            gameArea.main = false;
+            gameArea.requestFocusInWindow();
+        });
+
+        settingsButton.addActionListener(e -> {
+            new Settings_Menu(gameArea);
+        });
+
+        exitButton.addActionListener(e -> {
+            System.exit(0);
+        });
+
+        gameArea.add(playButton);
+        gameArea.add(exitButton);
+        gameArea.add(settingsButton);
+        gameArea.add(saves);
+
+    }
+
+
+    public void draw(Graphics2D g2) {
+        g2.drawImage(background, 0, 0, 1475, 730,  null);
+    }
+}

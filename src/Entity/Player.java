@@ -237,7 +237,7 @@ public class Player extends Character implements Collidable {
     public void draw(Graphics2D g2){
         g2.drawImage(sprites[direction][frame], x, y, gameArea.finalSize, gameArea.finalSize, null);
         toolBar.draw(g2);
-        if(Settings.showHitBoxes) {
+        if(Settings.getShowHitBoxes()) {
             for(Rectangle rectangle: collisionRectangles) {
                 g2.draw(rectangle);
             }

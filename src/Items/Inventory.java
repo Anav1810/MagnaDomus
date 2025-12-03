@@ -27,6 +27,10 @@ public class Inventory {
         items.remove(item);
     }
 
+    public void replaceItem(Item item1, Item item2) {
+        items.set(items.indexOf(item1), item2);
+    }
+
     public ArrayList<Item> getItems() {
         return items;
     }

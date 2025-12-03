@@ -23,7 +23,7 @@ public abstract class Room implements Collidable {
     }
 
     public void Hitbox(Graphics2D g2) {
-        if (Settings.showHitBoxes) {
+        if (Settings.getShowHitBoxes()) {
             g2.setColor(Color.RED);
             for (Rectangle rectangle : collisionRectangles) {
                 g2.draw(rectangle);

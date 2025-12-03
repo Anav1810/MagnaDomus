@@ -3,7 +3,6 @@ package Rooms;
 import Items.Inventory;
 import Items.Key;
 import Items.Item;
-import Main.Main;
 
 import javax.imageio.ImageIO;
 import java.awt.*;

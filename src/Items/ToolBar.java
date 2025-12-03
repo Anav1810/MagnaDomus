@@ -11,13 +11,13 @@ public class ToolBar {
     static int size = 3;
     static int items = 0;
     static Inventory inventory = new Inventory(10);
-    static Color color;
     static int x;
     static int y = 650;
     static int selected = 0;
 
-    BufferedImage Selected;
-    BufferedImage Non_Selected;
+    static BufferedImage Selected;
+    static BufferedImage Non_Selected;
+    static Placeholder placeholder;
 
     private static ToolBar toolBar;
     static KeyHandler keyHandler;
@@ -34,12 +34,18 @@ public class ToolBar {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        placeholder = new Placeholder("temp", 0, 0, 0);
+
+        for(int i = 0; i < size; i++){
+            inventory.addItem(placeholder);
+        }
+        items = 0;
     }
 
     public static ToolBar getInstance(int size, KeyHandler keyHandler) {
         ToolBar.size = size;
         calculate_x();
-
         ToolBar.keyHandler = keyHandler;
 
         if(toolBar == null){
@@ -53,15 +59,15 @@ public class ToolBar {
     }
 
     public static int add(Item item){
-        if(items == size){
-            return -1;
+        if(inventory.getItems().get(selected) == placeholder){
+            inventory.getItems().set(selected, item);
+            items++;
+            return 0;
         }
-        inventory.addItem(item);
-        items++;
-        return 0;
+        return -1;
     }
 
-    //AI GENERATED function
+
     static public void calculate_x(){
         int windowWidth = Main.gui.width;
         int totalWidth = size * 50;
@@ -73,7 +79,7 @@ public class ToolBar {
         calculate_x();
     }
 
-    public Item getSelectedItem(){
+    static public Item getSelectedItem(){
         try {
             return inventory.getItems().get(selected);
         }
@@ -83,8 +89,13 @@ public class ToolBar {
     }
 
     public void removeItem(Item item){
-        inventory.removeItem(item);
-        items--;
+        for(int i = 0; i < inventory.getItems().size(); i++){
+            if(inventory.getItems().get(i) == item){
+                inventory.replaceItem(item, placeholder);
+                items--;
+                return;
+            }
+        }
     }
 
     public void update(){
@@ -102,14 +113,14 @@ public class ToolBar {
         }
     }
 
-     public void draw(Graphics2D g2){
-        g2.setColor(color);
+    public void draw(Graphics2D g2){
         for(int i = 0; i < size; i++){
             g2.drawImage(Non_Selected,x + (i*50), y, 50, 50, null);
             if(i==selected){
                 g2.drawImage(Selected,x + (i*50), y, 50, 50, null);
             }
         }
+
         for(int j = 0; j<inventory.getItems().size(); j++){
             g2.drawImage(inventory.getItems().get(j).getPNG(), x + (j*50), y, 50, 50, null);
         }

@@ -23,6 +23,8 @@ public class GUI {
 
     void start() {
         GameArea game = new GameArea();
+        game.setLayout(null);
+
         frame.setSize(width, height);
         frame.setTitle("Magna Domus");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Make sure the window closes when the cross is pressed

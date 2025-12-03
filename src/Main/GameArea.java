@@ -3,6 +3,7 @@ package Main;
 import Collision.CollisionManager;
 import Entity.Player;
 import Rooms.RoomManager;
+import com.sun.tools.javac.Main;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,14 +14,16 @@ public class GameArea extends JPanel implements Runnable {
 
     public final int finalSize = actualSize * scale;
     final int height = 1080;
-    final int width = 1536;
+    final int width = 1920;
 
     Thread gamethread;
     boolean end = false;
+    boolean main = false;
 
     KeyHandler keyHandler;
     Player player;
     RoomManager room;
+    MainMenu mainMenu;
 
     int FPS = 60;
 
@@ -33,6 +36,7 @@ public class GameArea extends JPanel implements Runnable {
         addKeyListener(keyHandler);
         setFocusable(true);
 
+        mainMenu = new MainMenu(this);
         CollisionManager collisionManager = new CollisionManager();
 
         room = new RoomManager();
@@ -51,8 +55,16 @@ public class GameArea extends JPanel implements Runnable {
         while(!end){
             long startTime = System.currentTimeMillis();
 
-            update();
-            repaint();
+            if(keyHandler.escape == true){
+                main = true;
+                update_main();
+                repaint();
+            }
+            else {
+                update();
+                repaint();
+            }
+
 
             long frameTime = System.currentTimeMillis() - startTime;
 
@@ -72,12 +84,23 @@ public class GameArea extends JPanel implements Runnable {
         player.update();
     }
 
+    public void update_main(){
+        System.out.println("Updating Main Menu");
+    }
+
+
     @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
         Graphics2D g2 =  (Graphics2D) g;
 
-        room.draw(g2);
-        player.draw(g2);
+        if(main) {
+            mainMenu.draw(g2);
+        }
+        else{
+            room.draw(g2);
+            player.draw(g2);
+        }
+
     }
 }
