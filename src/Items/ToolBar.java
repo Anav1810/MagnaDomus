@@ -2,6 +2,7 @@ package Items;
 
 import Main.Main;
 import Main.KeyHandler;
+import Rooms.RoomManager;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -58,10 +59,11 @@ public class ToolBar {
         return toolBar;
     }
 
-    public static int add(Item item){
+    public static int add(Item item, RoomManager roomManager){
         if(inventory.getItems().get(selected) == placeholder){
             inventory.getItems().set(selected, item);
             items++;
+            roomManager.getRoom().removeItem(item);
             return 0;
         }
         return -1;
@@ -88,7 +90,19 @@ public class ToolBar {
         }
     }
 
-    public void removeItem(Item item){
+    public static void removeItem(Item item, RoomManager roomManager){
+        for(int i = 0; i < inventory.getItems().size(); i++){
+            if(inventory.getItems().get(i) == item){
+                inventory.replaceItem(item, placeholder);
+                items--;
+                roomManager.getRoom().addItem(item);
+                item.isVisible = true;
+                return;
+            }
+        }
+    }
+
+    public static void removeItem(Item item){
         for(int i = 0; i < inventory.getItems().size(); i++){
             if(inventory.getItems().get(i) == item){
                 inventory.replaceItem(item, placeholder);

@@ -1,9 +1,6 @@
 package Main;
 
-import Items.Key;
-
 import javax.swing.*;
-import java.util.Set;
 
 public class Settings_Menu extends JFrame {
     GameArea gameArea;
@@ -154,7 +151,6 @@ public class Settings_Menu extends JFrame {
         gameArea.keyHandler.loadKeysFromSettings();
 
         System.out.println("Settings saved!");
-        Settings.printSettings();
 
         this.setVisible(false);
     }

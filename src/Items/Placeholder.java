@@ -31,7 +31,7 @@ public class Placeholder extends Item {
     }
 
     @Override
-    public ArrayList<Rectangle> GetCollisionRectangle() {
+    public ArrayList<Rectangle> getCollisionRectangles() {
         return null;
     }
 }

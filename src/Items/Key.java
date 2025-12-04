@@ -11,8 +11,6 @@ public class Key extends Item {
     int frameDelay = 10;
     int delayCounter = 0;
 
-    ArrayList<Rectangle> collisionRectangles = new ArrayList<>();
-
     public Key(String name, int id, int x, int y, String color) {
         super(name, id, x, y);
 
@@ -61,8 +59,9 @@ public class Key extends Item {
         return image[0];
     }
 
+
     @Override
-    public ArrayList<Rectangle> GetCollisionRectangle() {
+    public ArrayList<Rectangle> getCollisionRectangles() {
         return collisionRectangles;
     }
 }

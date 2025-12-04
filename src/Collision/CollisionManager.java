@@ -26,7 +26,7 @@ public class CollisionManager {
         ArrayList<Rectangle> playerRects = player.getCollisionRectangles();
 
         for(Item item: room.getItems()) {
-            if(checkRectListCollision(playerRects, item.GetCollisionRectangle()) && item.isVisible){
+            if(checkRectListCollision(playerRects, item.getCollisionRectangles()) && item.isVisible){
                 items.add(item);
             }
         }
@@ -34,15 +34,39 @@ public class CollisionManager {
         return items;
     }
 
-    private boolean checkRectListCollision(ArrayList<Rectangle> a,
-                                           ArrayList<Rectangle> b) {
-        for (Rectangle ra : a) {
-            for (Rectangle rb : b) {
-                if (ra.intersects(rb)) {
-                    return true;
+    public static boolean checkPlayerCollisionWithRect(Collidable player, ArrayList<Rectangle> rects) {
+
+        ArrayList<Rectangle> playerRects = player.getCollisionRectangles();
+
+
+        if (checkRectListCollision(playerRects, rects)){
+            return true;
+        }
+
+
+        return false;
+    }
+
+    public static boolean checkItemCollisionWithRect(Collidable item, ArrayList<Rectangle> rects) {
+
+        ArrayList<Rectangle> itemRect = item.getCollisionRectangles();
+        if (checkRectListCollision(itemRect, rects)){
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean checkRectListCollision(ArrayList<Rectangle> a, ArrayList<Rectangle> b) {
+        if(a!= null && b != null) {
+            for (Rectangle ra : a) {
+                for (Rectangle rb : b) {
+                    if (ra.intersects(rb)) {
+                        return true;
+                    }
                 }
             }
         }
+
         return false;
     }
 }

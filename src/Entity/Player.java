@@ -69,7 +69,7 @@ public class Player extends Character implements Collidable {
         if(keyHandler.pick_up && has_let_E_go){
             if(!collisionManager.checkPlayerCollisionWithItems(this, roomManager.getRoom()).isEmpty()) {
                 Item item = collisionManager.checkPlayerCollisionWithItems(this, roomManager.getRoom()).getFirst();
-                if(toolBar.add(item) != -1){
+                if(toolBar.add(item, roomManager) != -1){
                     item.isVisible = false;
                 }
             }
@@ -84,7 +84,7 @@ public class Player extends Character implements Collidable {
             Item item = toolBar.getSelectedItem();
             item.changePosition(x, y);
             item.isVisible = true;
-            toolBar.removeItem(item);
+            toolBar.removeItem(item, roomManager);
         }
 
 
@@ -249,4 +249,25 @@ public class Player extends Character implements Collidable {
     public ArrayList<Rectangle> getCollisionRectangles() {
         return collisionRectangles;
     }
+
+    public void setPosition(int[] coords) {
+        if (coords.length >= 2) {
+            int newX = coords[0];
+            int newY = coords[1];
+
+            int deltaX = newX - x;
+            int deltaY = newY - y;
+
+            // Move hitboxes with same delta
+            for (Rectangle hitbox : collisionRectangles) {
+                hitbox.x += deltaX;
+                hitbox.y += deltaY;
+            }
+
+            // Move player position
+            x = newX;
+            y = newY;
+        }
+    }
+
 }

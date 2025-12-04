@@ -9,6 +9,11 @@ public class MainMenu extends JFrame {
     BufferedImage background;
     GameArea gameArea;
 
+    JButton playButton;
+    JButton exitButton;
+    JButton settingsButton;
+    JButton saves;
+
     public MainMenu(GameArea gameArea) {
         this.gameArea = gameArea;
         try {
@@ -18,10 +23,10 @@ public class MainMenu extends JFrame {
             e.printStackTrace();
         }
 
-        JButton playButton = new JButton("");
-        JButton exitButton = new JButton("");
-        JButton settingsButton = new JButton("");
-        JButton saves = new JButton("");
+        playButton = new JButton("");
+        exitButton = new JButton("");
+        settingsButton = new JButton("");
+        saves = new JButton("");
 
         playButton.setOpaque(false);
         exitButton.setOpaque(false);
@@ -61,7 +66,17 @@ public class MainMenu extends JFrame {
         gameArea.add(settingsButton);
         gameArea.add(saves);
 
+        updateButtonStates();
     }
+
+    public void updateButtonStates() {
+        boolean mainActive = gameArea.main;
+        playButton.setEnabled(mainActive);
+        exitButton.setEnabled(mainActive);
+        settingsButton.setEnabled(mainActive);
+        saves.setEnabled(mainActive);
+    }
+
 
 
     public void draw(Graphics2D g2) {

@@ -7,6 +7,7 @@ public class KeyHandler implements KeyListener {
 
     public boolean up, down, left, right, interact, pick_up, drop;
     public boolean escape, one, two, three, four;
+    public boolean f1;
 
     private int keyUp;
     private int keyDown;
@@ -50,6 +51,10 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_2) two = true;
         if (code == KeyEvent.VK_3) three = true;
         if (code == KeyEvent.VK_4) four = true;
+
+
+
+        if (code == KeyEvent.VK_F1) f1 = true;
     }
 
     @Override
@@ -70,6 +75,8 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_2) two = false;
         if (code == KeyEvent.VK_3) three = false;
         if (code == KeyEvent.VK_4) four = false;
+
+        if (code == KeyEvent.VK_F1) f1 = false;
     }
 
     @Override
