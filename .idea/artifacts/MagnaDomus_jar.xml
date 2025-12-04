@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="MagnaDomus:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/MagnaDomus_jar</output-path>
+    <root id="archive" name="MagnaDomus.jar">
+      <element id="module-output" name="MagnaDomus" />
+    </root>
+  </artifact>
+</component>

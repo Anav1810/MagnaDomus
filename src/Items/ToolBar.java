@@ -11,7 +11,7 @@ import java.awt.image.BufferedImage;
 public class ToolBar {
     static int size = 3;
     static int items = 0;
-    static Inventory inventory = new Inventory(10);
+    static Inventory<Item> inventory = new Inventory<>(10);
     static int x;
     static int y = 650;
     static int selected = 0;

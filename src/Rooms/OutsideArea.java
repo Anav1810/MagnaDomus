@@ -28,6 +28,8 @@ public class OutsideArea extends Room {
 
     public OutsideArea() {
         id = "OutsideArea";
+        hint = "Use, WASD to move around, E to pickup and R to drop, and finally space to interact. Try exploring all corners of the mansion.";
+
         startPosition[0] = 100;
         startPosition[1] = 550;
 

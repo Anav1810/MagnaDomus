@@ -30,13 +30,13 @@ public class MainRoom extends Room {
 
     public MainRoom() {
         id = "MainRoom";
-
+        hint = "If only you could replace the key with something else.";
         startPosition[0] = 750;
         startPosition[1] = 600;
 
         cageBox = new Rectangle(1056, 455, 245, 239);
 
-        left_door = new Rectangle(155, 314, 17, 141);
+        left_door = new Rectangle(162, 314, 17, 145);
         right_door = new Rectangle(1313, 312, 14, 154);
         back_door = new Rectangle(549, 708, 383, 17);
         right_door_interact = new Rectangle(1274, 314, 37, 150);
@@ -51,6 +51,7 @@ public class MainRoom extends Room {
         collisionRectangles.add(new Rectangle(935, 694, 404, 33));
         collisionRectangles.add(new Rectangle(145, 460, 33, 260));
         collisionRectangles.add(new Rectangle(144, 696, 400, 26));
+        collisionRectangles.add(new Rectangle(141, 312, 16, 146));
 
         if(!GameState.getBoolean("generatorUnlocked")){
             collisionRectangles.add(right_door_access);
@@ -142,6 +143,10 @@ public class MainRoom extends Room {
 
         if(CollisionManager.checkPlayerCollisionWithRect(player, new ArrayList<>(Arrays.asList(right_door)))) {
             nextRoom = 4;
+        }
+
+        if(CollisionManager.checkPlayerCollisionWithRect(player, new ArrayList<>(Arrays.asList(left_door))) && GameState.getBoolean("powerOn")) {
+            nextRoom = 5;
         }
 
         if(CollisionManager.checkPlayerCollisionWithRect(player, new ArrayList<>(Arrays.asList(back_door)))) {

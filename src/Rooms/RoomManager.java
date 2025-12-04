@@ -12,14 +12,24 @@ public class RoomManager {
     private final Room cellar = new Cellar();
     private final Room mainRoom = new MainRoom();
     private final Room generatorRoom = new GeneratorRoom();
+    private final Room finalRoom = new FinalRoom();
 
     public RoomManager() {
-        currentRoom = mainRoom;  // default starting room
+        currentRoom = outsideArea;  // default starting room
     }
 
 
     public Room getRoom() {
         return currentRoom;
+    }
+
+    public int getCurrentRoomId() {
+        if (currentRoom == outsideArea) return 1;
+        if (currentRoom == cellar) return 2;
+        if (currentRoom == mainRoom) return 3;
+        if (currentRoom == generatorRoom) return 4;
+        if (currentRoom == finalRoom) return 5;
+        return 1;
     }
 
     public void update(Player player, KeyHandler keyHandler) {
@@ -33,7 +43,7 @@ public class RoomManager {
         }
     }
 
-    private void setRoomById(int roomId, Player player) {
+    public void setRoomById(int roomId, Player player) {
         switch (roomId) {
             case 1:
                 currentRoom = outsideArea;
@@ -57,6 +67,9 @@ public class RoomManager {
                 currentRoom = generatorRoom;
                 player.setPosition(currentRoom.getStartPosition());
                 break;
+            case 5:
+                currentRoom = finalRoom;
+                player.setPosition(currentRoom.getStartPosition());
             default:
                 System.out.println("Unknown nextRoom id: " + roomId);
         }

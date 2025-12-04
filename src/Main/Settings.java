@@ -11,7 +11,7 @@ public class Settings {
     private static final HashMap<String, String> keybinds = new HashMap<>();
 
     static {
-        showHitBoxes = true;
+        showHitBoxes = false;
         volume = 100;
         speed = 4;
 

@@ -21,7 +21,11 @@ public class Player extends Character implements Collidable {
     CollisionManager collisionManager;
     RoomManager roomManager;
 
-    int direction = 4; // 0 - north, 1 - north-east, 2 - east, 3 - south-east, 4 - south, 5 - south-west, 6 - west, 7 - north-west
+    public enum Direction {
+        NORTH, NORTH_EAST, EAST, SOUTH_EAST, SOUTH, SOUTH_WEST, WEST, NORTH_WEST
+    }
+
+    Direction direction = Direction.SOUTH;
     int framesPerFolder = 6;
     int frame = 0;
     int frame_delay = 4;
@@ -59,6 +63,21 @@ public class Player extends Character implements Collidable {
 
     }
 
+    private void updateAnimation(Direction newDirection) {
+        if (direction != newDirection) {
+            frame = 0;
+            frame_delay = 8;
+        } else {
+            if (frame_delay == 0) {
+                frame = (frame + 1) % framesPerFolder;
+                frame_delay = 8;
+            } else {
+                frame_delay--;
+            }
+        }
+        direction = newDirection;
+    }
+
 
     public void update() {
         toolBar.update();
@@ -66,165 +85,75 @@ public class Player extends Character implements Collidable {
         int dx = 0;
         int dy = 0;
 
-        if(keyHandler.pick_up && has_let_E_go){
-            if(!collisionManager.checkPlayerCollisionWithItems(this, roomManager.getRoom()).isEmpty()) {
+        if (keyHandler.pick_up && has_let_E_go) {
+            if (!collisionManager.checkPlayerCollisionWithItems(this, roomManager.getRoom()).isEmpty()) {
                 Item item = collisionManager.checkPlayerCollisionWithItems(this, roomManager.getRoom()).getFirst();
-                if(toolBar.add(item, roomManager) != -1){
+                if (toolBar.add(item, roomManager) != -1) {
                     item.isVisible = false;
                 }
             }
             has_let_E_go = false;
         }
 
-        if(!keyHandler.pick_up) {
+        if (!keyHandler.pick_up) {
             has_let_E_go = true;
         }
 
-        if(keyHandler.drop && toolBar.getSelectedItem()!=null){
+        if (keyHandler.drop && toolBar.getSelectedItem() != null) {
             Item item = toolBar.getSelectedItem();
             item.changePosition(x, y);
             item.isVisible = true;
             toolBar.removeItem(item, roomManager);
         }
 
-
+        // Movement with enum directions
         if (keyHandler.up && keyHandler.left) {
             dy -= speed;
             dx -= speed;
-            if (direction != 7) {
-                frame = 0;
-                frame_delay = 8;
-            } else {
-                if (frame_delay == 0) {
-                    if (frame == framesPerFolder - 1)
-                        frame = -1;
-                    frame++;
-                    frame_delay = 8;
-                } else frame_delay--;
-            }
-            direction = 7;
+            updateAnimation(Direction.NORTH_WEST);
 
         } else if (keyHandler.up && keyHandler.right) {
             dy -= speed;
             dx += speed;
-            if (direction != 1) {
-                frame = 0;
-                frame_delay = 8;
-            } else {
-                if (frame_delay == 0) {
-                    if (frame == framesPerFolder - 1)
-                        frame = -1;
-                    frame++;
-                    frame_delay = 8;
-                } else frame_delay--;
-            }
-            direction = 1;
+            updateAnimation(Direction.NORTH_EAST);
 
         } else if (keyHandler.down && keyHandler.left) {
             dy += speed;
             dx -= speed;
-            if (direction != framesPerFolder - 1) {
-                frame = 0;
-                frame_delay = 8;
-            } else {
-                if (frame_delay == 0) {
-                    if (frame == framesPerFolder - 1)
-                        frame = -1;
-                    frame++;
-                    frame_delay = 8;
-                } else frame_delay--;
-            }
-            direction = 5;
+            updateAnimation(Direction.SOUTH_WEST);
 
         } else if (keyHandler.down && keyHandler.right) {
             dy += speed;
             dx += speed;
-            if (direction != 3) {
-                frame = 0;
-                frame_delay = 8;
-            } else {
-                if (frame_delay == 0) {
-                    if (frame == framesPerFolder - 1)
-                        frame = -1;
-                    frame++;
-                    frame_delay = 8;
-                } else frame_delay--;
-            }
-            direction = 3;
+            updateAnimation(Direction.SOUTH_EAST);
 
         } else if (keyHandler.up) {
             dy -= speed;
-            if (direction != 0) {
-                frame = 0;
-                frame_delay = 8;
-            } else {
-                if (frame_delay == 0) {
-                    if (frame == framesPerFolder - 1)
-                        frame = -1;
-                    frame++;
-                    frame_delay = 8;
-                } else frame_delay--;
-            }
-            direction = 0;
+            updateAnimation(Direction.NORTH);
 
         } else if (keyHandler.down) {
             dy += speed;
-            if (direction != 4) {
-                frame = 0;
-                frame_delay = 8;
-            } else {
-                if (frame_delay == 0) {
-                    if (frame == framesPerFolder - 1)
-                        frame = -1;
-                    frame++;
-                    frame_delay = 8;
-                } else frame_delay--;
-            }
-            direction = 4;
+            updateAnimation(Direction.SOUTH);
 
         } else if (keyHandler.left) {
             dx -= speed;
-            if (direction != 6) {
-                frame = 0;
-                frame_delay = 8;
-            } else {
-                if (frame_delay == 0) {
-                    if (frame == framesPerFolder - 1)
-                        frame = -1;
-                    frame++;
-                    frame_delay = 8;
-                } else frame_delay--;
-            }
-            direction = 6;
+            updateAnimation(Direction.WEST);
 
         } else if (keyHandler.right) {
             dx += speed;
-            if (direction != 2) {
-                frame = 0;
-                frame_delay = 8;
-            } else {
-                if (frame_delay == 0) {
-                    if (frame == framesPerFolder - 1)
-                        frame = -1;
-                    frame++;
-                    frame_delay = 8;
-                } else frame_delay--;
-            }
-            direction = 2;
+            updateAnimation(Direction.EAST);
         }
-
 
         for (Rectangle hitbox : collisionRectangles) {
             hitbox.x += dx;
             hitbox.y += dy;
         }
 
-        if (collisionManager.checkPlayerCollisionWithRoom(this, roomManager.getRoom())){
+        if (collisionManager.checkPlayerCollisionWithRoom(this, roomManager.getRoom())) {
             for (Rectangle hitbox : collisionRectangles) {
                 hitbox.x -= dx;
                 hitbox.y -= dy;
             }
-
             return;
         }
 
@@ -235,7 +164,7 @@ public class Player extends Character implements Collidable {
 
 
     public void draw(Graphics2D g2){
-        g2.drawImage(sprites[direction][frame], x, y, gameArea.finalSize, gameArea.finalSize, null);
+        g2.drawImage(sprites[direction.ordinal()][frame], x, y, gameArea.finalSize, gameArea.finalSize, null);
         toolBar.draw(g2);
         if(Settings.getShowHitBoxes()) {
             for(Rectangle rectangle: collisionRectangles) {

@@ -15,15 +15,21 @@ public abstract class Room implements Collidable {
     protected String id;
     protected BufferedImage image;
     protected ArrayList<BufferedImage> overlays = new ArrayList<BufferedImage>();
-    protected Inventory items;
+    Inventory<Item> items;
     protected ArrayList<Rectangle> collisionRectangles = new ArrayList<Rectangle>();
     protected int nextRoom;
     protected int[] startPosition = new int[2];
+    protected String hint = "No hint available.";
+
 
     public abstract void update(Player player, KeyHandler keyHandler);
     public abstract void draw(Graphics2D g2);
     public abstract void addItem(Item item);
     public abstract void removeItem(Item item);
+
+    public String getHint() {
+        return hint;
+    }
 
     public ArrayList<Item> getItems() {
         return items.getItems();

@@ -22,6 +22,7 @@ public class Cellar extends Room{
 
     public Cellar() {
         id = "Cellar";
+        hint = "The barrels seem to be in an interesting shape";
         startPosition[0] = 100;
         startPosition[1] = 550;
 

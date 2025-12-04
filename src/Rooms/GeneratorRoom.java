@@ -26,6 +26,8 @@ public class GeneratorRoom extends Room {
             new Rectangle(761, 153, 65, 35)
     };
 
+    private Rectangle back = new Rectangle(132, 307, 51, 157);
+
     private Rectangle clueBoard = new Rectangle(1152, 77, 142, 73);
 
     Keycard keycard_blue;
@@ -39,7 +41,7 @@ public class GeneratorRoom extends Room {
 
     public GeneratorRoom() {
         id = "GeneratorRoom";
-
+        hint = "The second one is blue.";
         startPosition[0] = 244;
         startPosition[1] = 384;
 
@@ -54,7 +56,6 @@ public class GeneratorRoom extends Room {
         collisionRectangles.add(new Rectangle(133, 2, 34, 302));
 
         if(!puzzleSolved) {
-            System.out.println("Puzzle Solved");
             keycard_blue = new Keycard(10, 500, 500, "blue");
             keycard_blue.isVisible = true;
             keycard_red = new Keycard(11, 550, 500, "red");
@@ -203,41 +204,18 @@ public class GeneratorRoom extends Room {
             else{
                 for(int i = 0; i<5; i++){
                     Item item = readers[i];
-                    System.out.println(item.id);
                     items.addItem(item);
                     item.isVisible = true;
                     readers[i] = null;
                 }
             }
         }
+
+        if(CollisionManager.checkPlayerCollisionWithRect(player, new ArrayList<>(Arrays.asList(back)))) {
+            nextRoom = 3;
+        }
     }
 
-
-        // Exit door (left side to room 2)
-//        if (CollisionManager.checkPlayerCollisionWithRect(player,
-//                new ArrayList<>(Arrays.asList(leftDoor)))) {
-//            nextRoom = 2;
-//        }
-
-
-//    private void checkSolution() {
-//        // Solution: YELLOW(5), BLUE(2), RED(1), GREEN(3), WHITE(4)
-//        boolean correct = true;
-//        for (int i = 0; i < 5; i++) {
-//            if (cardSlots[i] != solution[i]) {
-//                correct = false;
-//                break;
-//            }
-//        }
-//
-//        if (correct) {
-//            puzzleSolved = true;
-//            GameState.set("powerRestored", true);
-//            System.out.println("Generator activated! Power restored to the mansion.");
-//        } else {
-//            System.out.println("Incorrect sequence. The machine buzzes angrily.");
-//        }
-//    }
 
     @Override
     public ArrayList<Rectangle> getCollisionRectangles() {

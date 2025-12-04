@@ -17,7 +17,7 @@ public class MainMenu extends JFrame {
     public MainMenu(GameArea gameArea) {
         this.gameArea = gameArea;
         try {
-            background = ImageIO.read(getClass().getResource("/Res/Main_Menu/Main Menu.jpg"));
+            background = ImageIO.read(getClass().getResource("/Res/Main_Menu/Main Menu.png"));
         }
         catch (Exception e){
             e.printStackTrace();
@@ -55,6 +55,16 @@ public class MainMenu extends JFrame {
 
         settingsButton.addActionListener(e -> {
             new Settings_Menu(gameArea);
+        });
+
+        saves.addActionListener(e -> {
+            int[] data = GameState.loadGame();
+            if (data != null) {
+                gameArea.room.setRoomById(data[2], gameArea.player);
+                gameArea.player.setPosition(new int[]{data[0], data[1]});
+                gameArea.main = false;
+                gameArea.requestFocusInWindow();
+            }
         });
 
         exitButton.addActionListener(e -> {

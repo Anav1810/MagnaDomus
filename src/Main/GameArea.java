@@ -3,20 +3,11 @@ package Main;
 import Collision.CollisionManager;
 import Entity.Player;
 import Rooms.RoomManager;
-import com.sun.tools.javac.Main;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 public class GameArea extends JPanel implements Runnable {
-    //TODO: REMOVE REMOVE
-    private boolean collisionToolEnabled = false;
-    private Point rectStart;
-    private Rectangle dragRect;
-
-
     final int actualSize = 64; // actual resolution of the sprites
     final int scale = 2; // scale them in order to make them actually visible
 
@@ -26,47 +17,16 @@ public class GameArea extends JPanel implements Runnable {
 
     Thread gamethread;
     boolean end = false;
-    boolean main = false;
+    boolean main = true;
 
     KeyHandler keyHandler;
     Player player;
     RoomManager room;
-//    MainMenu mainMenu;
+    MainMenu mainMenu;;
 
     int FPS = 60;
 
     GameArea() {
-        addMouseListener(new MouseAdapter() {
-            public void mousePressed(MouseEvent e) {
-                if (collisionToolEnabled) {
-                    rectStart = e.getPoint();
-                    dragRect = new Rectangle();
-                }
-            }
-            public void mouseReleased(MouseEvent e) {
-                if (collisionToolEnabled && dragRect != null) {
-                    System.out.println("new Rectangle(" +
-                            dragRect.x + ", " + dragRect.y + ", " +
-                            dragRect.width + ", " + dragRect.height + "),");
-                }
-                rectStart = null;
-                dragRect = null;
-            }
-        });
-
-        addMouseMotionListener(new MouseAdapter() {
-            public void mouseDragged(MouseEvent e) {
-                if (collisionToolEnabled && rectStart != null) {
-                    int x = Math.min(rectStart.x, e.getX());
-                    int y = Math.min(rectStart.y, e.getY());
-                    int w = Math.abs(e.getX() - rectStart.x);
-                    int h = Math.abs(e.getY() - rectStart.y);
-                    dragRect.setBounds(x, y, w, h);
-                    repaint();
-                }
-            }
-        });
-
         setPreferredSize(new Dimension(width, height));
         setDoubleBuffered(true);
         setBackground(Color.lightGray);
@@ -75,11 +35,11 @@ public class GameArea extends JPanel implements Runnable {
         addKeyListener(keyHandler);
         setFocusable(true);
 
-//        mainMenu = new MainMenu(this);
+        mainMenu = new MainMenu(this);
         CollisionManager collisionManager = new CollisionManager();
 
         room = new RoomManager();
-        player = new Player(1400, 700, new Rectangle(1455, 750, 15, 40), 3, this, keyHandler, collisionManager, room);
+        player = new Player(100, 450, new Rectangle(155, 500, 15, 40), 3, this, keyHandler, collisionManager, room);
     }
 
     public void StartThread(){
@@ -94,13 +54,13 @@ public class GameArea extends JPanel implements Runnable {
             long startTime = System.currentTimeMillis();
 
             if(keyHandler.escape == true){
-//                mainMenu.updateButtonStates();
+                mainMenu.updateButtonStates();
                 main = true;
                 update();
                 repaint();
             }
             else {
-//                mainMenu.updateButtonStates();
+                mainMenu.updateButtonStates();
                 update();
                 repaint();
             }
@@ -119,25 +79,13 @@ public class GameArea extends JPanel implements Runnable {
         }
     }
 
-//    public void update(){
-//        room.update();
-//        player.update();
-//    }
+
     public void update(){
+        GameState.update(keyHandler, player, room);
         room.update(player, keyHandler);
         player.update();
-
-        // Toggle collision tool with F1
-        if (keyHandler.f1) {  // Add public boolean f1 = false; to KeyHandler
-            collisionToolEnabled = !collisionToolEnabled;
-            System.out.println("Collision Tool: " + (collisionToolEnabled ? "ON" : "OFF"));
-        }
     }
 
-
-    public void update_main(){
-        System.out.println("Updating Main Menu");
-    }
 
 
     @Override
@@ -146,23 +94,15 @@ public class GameArea extends JPanel implements Runnable {
         Graphics2D g2 =  (Graphics2D) g;
 
         if(main) {
-//            mainMenu.draw(g2);
+            mainMenu.draw(g2);
         }
         else {
             room.draw(g2);
             player.draw(g2);
-
-            if (collisionToolEnabled) {
+            if (keyHandler.hint) {
+                String hintText = room.getRoom().getHint();
                 g2.setColor(Color.RED);
-                g2.setStroke(new BasicStroke(3));
-                if (dragRect != null) {
-                    g2.draw(dragRect);
-                    g2.drawString("X:" + dragRect.x + " Y:" + dragRect.y +
-                                    " W:" + dragRect.width + " H:" + dragRect.height,
-                            dragRect.x, dragRect.y - 5);
-                }
-                g2.setColor(Color.WHITE);
-                g2.drawString("COLLISION TOOL ACTIVE (F1 to toggle)", 10, 30);
+                g2.drawString(hintText, 50, 700);
             }
         }
     }
